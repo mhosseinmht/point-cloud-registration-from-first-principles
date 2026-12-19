@@ -203,3 +203,26 @@ However, this approach requires reliable surface normal estimates, which may be 
 Another approach to reducing the influence of incorrect correspondences is to use robust kernels during the registration optimization process. Unlike correspondence rejection methods, which remove correspondences based on predefined criteria, robust kernels reduce the contribution of correspondences with large residual errors to the optimization objective.
 
 Common robust kernels include Huber, Cauchy, and Geman-McClure. We will discuss their mathematical formulations and applications in more detail in Chapter 06, **Robust Registration**.
+
+
+# Limitations and Challenges
+
+Although nearest-neighbor search and correspondence rejection strategies can help identify reliable correspondences, finding correct correspondences between two point clouds remains challenging in practice.
+
+Some common challenges include:
+
+- **Large Initial Misalignment:** When two point clouds have a significant difference in their initial positions or orientations, nearest-neighbor search may associate points that do not represent the same physical surface. This can lead to incorrect correspondences and poor registration results.
+
+- **Partial Overlap:** Two point clouds captured from different viewpoints may only share a portion of the environment. Points belonging to non-overlapping regions do not have valid correspondences in the other point cloud, but nearest-neighbor search may still assign them to unrelated points.
+
+- **Measurement Noise:** Sensor measurements contain noise that affects the estimated positions of 3D points. As a result, points representing the same physical surface may not have identical coordinates, making correspondence search less reliable.
+
+- **Different Point Densities:** Point clouds captured from different distances, viewing angles, or sensors may have different sampling densities. This can make it difficult to identify corresponding points accurately.
+
+- **Repetitive or Symmetric Geometry:** Environments containing repetitive structures, such as warehouse racks, corridors, or similar-looking objects, may produce ambiguous correspondences. Different regions of the environment can have similar geometric characteristics, increasing the possibility of incorrect matches.
+
+- **Computational Complexity:** Large point clouds may contain hundreds of thousands or millions of points. Although spatial data structures such as KD-trees can accelerate nearest-neighbor search, finding correspondences can still represent a significant portion of the total registration time.
+
+These challenges demonstrate that efficient nearest-neighbor search alone does not guarantee reliable point cloud registration. The quality of the estimated correspondences directly affects the accuracy and robustness of the transformation estimation process.
+
+In the next chapter, we will assume that a set of point correspondences is already available and focus on estimating the rigid transformation that best aligns them using **Point-to-Point Registration**.
