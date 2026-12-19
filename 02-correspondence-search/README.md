@@ -9,7 +9,17 @@ In this chapter, we focus on the correspondence search problem. We first introdu
 
 In point cloud registration, a correspondence refers to a pair of points from two different point clouds that represent the same physical location or surface in the environment.
 
-Consider two point clouds, $P_i$ and $P_j$, where $P_i$ is the target point cloud and $P_j$ is the source point cloud. The objective of correspondence search is to identify pairs of points $(\mathbf{p}_i, \mathbf{p}_j)$ that correspond to the same physical location.
+Consider two point clouds, $P_i$ and $P_j$, where $P_i$ is the target point cloud and $P_j$ is the source point cloud. Figure 1 shows two point sets before the correspondences are explicitly indicated.
+
+<p align="center">
+  <img src="figures/correpondences_search_1.png" width="500">
+</p>
+
+<p align="center">
+  <em>Figure 1: Two point sets observed at different instances. The blue and red points represent the target and source point sets, respectively.</em>
+</p>
+
+The objective of correspondence search is to identify pairs of points $(\mathbf{p}_i, \mathbf{p}_j)$ that correspond to the same physical location.
 
 We can represent a set of correspondences as
 
@@ -23,6 +33,16 @@ where
 - $\mathbf{p}_i^k \in P_i$ is a point in the target point cloud,
 - $\mathbf{p}_j^k \in P_j$ is its corresponding point in the source point cloud,
 - $N$ is the number of correspondences.
+
+Figure 2 illustrates an example of known correspondences between two point sets.
+
+<p align="center">
+  <img src="figures/correpondences_search_2.png" width="500">
+</p>
+
+<p align="center">
+  <em>Figure 2: Example of known correspondences between two point sets. Each dashed line connects a point in the source set to its corresponding point in the target set.</em>
+</p>
 
 In practice, finding correct correspondences is challenging because point clouds may be captured from different viewpoints, contain measurement noise, have different point densities, or only partially overlap.
 
