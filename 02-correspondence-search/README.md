@@ -196,3 +196,10 @@ This condition assumes unit-length normals with consistently oriented directions
 Correspondences with significantly different normal directions can be rejected because they may belong to different surfaces.
 
 However, this approach requires reliable surface normal estimates, which may be affected by noise and local surface geometry.
+
+
+## Robust Kernels
+
+Another approach to reducing the influence of incorrect correspondences is to use robust kernels during the registration optimization process. Unlike correspondence rejection methods, which remove correspondences based on predefined criteria, robust kernels reduce the contribution of correspondences with large residual errors to the optimization objective.
+
+Common robust kernels include Huber, Cauchy, and Geman-McClure. We will discuss their mathematical formulations and applications in more detail in Chapter 06, **Robust Registration**.
