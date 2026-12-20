@@ -1,7 +1,7 @@
 # Introduction
 In the previous chapter, we discussed correspondence search and different strategies for finding corresponding points between two point clouds. Once a set of correspondences is available, the next step is to estimate the rigid transformation that best aligns these corresponding points.
 
-In this chapter, we focus on point-to-point registration, where the objective is to find the optimal rotation and translation that minimize the distances between corresponding points, assuming the point to point corresondences are known. We first introduce the mathematical formulation of the registration problem and then discuss how to estimate the optimal rigid transformation using Singular Value Decomposition (SVD). Finally, we discuss some limitations and challenges of point-to-point registration.
+In this chapter, we focus on point-to-point registration, where the objective is to find the optimal rotation and translation that minimize the distances between corresponding points, assuming that the point-to-point correspondences are known and fixed. We first introduce the mathematical formulation of the registration problem and then discuss how to estimate the optimal rigid transformation using Singular Value Decomposition (SVD). Finally, we discuss some limitations and challenges of point-to-point registration.
 
 
 # Point-to-Point Registration
@@ -58,4 +58,95 @@ This formulation is known as the **point-to-point least-squares registration pro
 
 When the <ins>correspondences are known and fixed (which is not the case in reality)</ins>, the optimal rigid transformation can be computed in closed form using Singular Value Decomposition (SVD), without requiring iterative nonlinear optimization.
 
-In the following sections, we will derive this solution step by step, starting with **Centroid Alignment**.
+
+# Centroid Alignment
+
+The first step in solving the point-to-point registration problem is to compute the centroids of the corresponding points in the source and target point clouds.
+
+The centroids are calculated as
+
+$$
+\bar{\mathbf{p}}_i = \frac{1}{N}\sum_{k=1}^{N}\mathbf{p}_i^k
+$$
+
+$$
+\bar{\mathbf{p}}_j = \frac{1}{N}\sum_{k=1}^{N}\mathbf{p}_j^k
+$$
+
+where $\bar{\mathbf{p}}_i$ and $\bar{\mathbf{p}}_j$ are the centroids of the corresponding points in the target and source point clouds, respectively.
+
+Next, we subtract the centroids from their corresponding points:
+
+$$
+\mathbf{q}_i^k = \mathbf{p}_i^k - \bar{\mathbf{p}}_i
+$$
+
+$$
+\mathbf{q}_j^k = \mathbf{p}_j^k - \bar{\mathbf{p}}_j
+$$
+
+This operation is called **centering**. It moves the centroids of both sets of corresponding points to the origin while preserving their relative geometry.
+
+By centering the points, we can separate rotation estimation from translation estimation. Therefore, the original optimization problem can be reduced to finding the optimal rotation between the centered points:
+
+$$
+R^{\ast} =
+\underset{R \in SO(3)}{\arg\min}
+\sum_{k=1}^{N}
+\left\|
+\mathbf{q}_i^k - R\mathbf{q}_j^k
+\right\|_2^2
+$$
+
+Once the optimal rotation is estimated, the translation can be recovered using the centroids.
+
+In the next section, we will discuss how to estimate the optimal rotation using **Singular Value Decomposition (SVD)**.
+
+
+# Optimal Rotation Estimation
+
+After centering the corresponding points, the next step is to estimate the optimal rotation matrix that minimizes the distances between them.
+
+This can be solved using **Singular Value Decomposition (SVD)**.
+
+First, we construct the cross-covariance matrix from the centered source and target points:
+
+$$
+H = \sum_{k=1}^{N} \mathbf{q}_j^k (\mathbf{q}_i^k)^T
+$$
+
+where $H \in \mathbb{R}^{3 \times 3}$ represents the relationship between the centered corresponding points.
+
+Next, we apply SVD to decompose the cross-covariance matrix:
+
+$$
+H = U\Sigma V^T
+$$
+
+where
+
+- $U$ and $V$ are orthogonal matrices,
+- $\Sigma$ is a diagonal matrix containing the singular values.
+
+Using the resulting matrices, the optimal rotation is computed as
+
+$$
+R^{\ast} = VDU^T
+$$
+
+where
+
+```math
+D =
+\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & \det(VU^T)
+\end{bmatrix}
+```
+
+The correction matrix $D$ ensures that the resulting rotation matrix has a determinant of $+1$, preventing reflections and guaranteeing a valid rotation matrix.
+
+Therefore, the optimal rotation matrix $R^{\ast}$ minimizes the sum of squared Euclidean distances between the centered corresponding points.
+
+In the next section, we will use the estimated rotation to recover the **Optimal Translation**.
