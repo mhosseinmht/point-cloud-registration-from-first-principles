@@ -161,3 +161,38 @@ The correction matrix $D$ ensures that the resulting rotation matrix has a deter
 Therefore, the optimal rotation matrix $R^{\ast}$ minimizes the sum of squared Euclidean distances between the centered corresponding points.
 
 In the next section, we will use the estimated rotation to recover the **Optimal Translation**.
+
+
+# Optimal Translation Estimation
+
+After estimating the optimal rotation matrix $R^{\ast}$ using SVD, the next step is to calculate the optimal translation vector.
+
+Recall that the centroids of the corresponding target and source points are $\bar{\mathbf{p}}_i$ and $\bar{\mathbf{p}}_j$, respectively.
+
+Since the rigid transformation should align the centroid of the source points with the centroid of the target points, we have
+
+$$
+\bar{\mathbf{p}}_i = R^{\ast}\bar{\mathbf{p}}_j + \mathbf{t}^{\ast}
+$$
+
+Rearranging this equation gives the optimal translation:
+
+$$
+\mathbf{t}^{\ast} = \bar{\mathbf{p}}_i - R^{\ast}\bar{\mathbf{p}}_j
+$$
+
+Therefore, once the optimal rotation is estimated, the translation can be calculated directly from the centroids.
+
+Finally, the complete rigid transformation is constructed as
+
+```math
+T^{\ast} =
+\begin{bmatrix}
+R^{\ast} & \mathbf{t}^{\ast} \\
+\mathbf{0}^T & 1
+\end{bmatrix}
+```
+
+where $T^{\ast} \in SE(3)$ represents the estimated rigid transformation that best aligns the source point cloud with the target point cloud under the point-to-point least-squares objective.
+
+In the next section, we will summarize the complete point-to-point registration procedure.
