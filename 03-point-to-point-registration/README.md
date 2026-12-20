@@ -259,3 +259,23 @@ However, its accuracy depends on the quality of the known correspondences. Incor
 
 In the next section, we will discuss these limitations and challenges.
 
+
+# Limitations and Challenges
+
+Although SVD provides a closed-form solution to the point-to-point least-squares registration problem, its accuracy and reliability depend on several factors.
+
+Some common limitations and challenges include:
+
+- **Known Correspondences:** The SVD-based method assumes that point correspondences are known and fixed. However, in practical point cloud registration problems, correspondences are often unknown and must be estimated.
+
+- **Incorrect Correspondences:** The least-squares objective is sensitive to incorrect correspondences. A small number of incorrect matches can significantly affect the estimated rotation and translation.
+
+- **Measurement Noise:** Point clouds obtained from real sensors contain measurement noise. Although least-squares estimation can handle moderate random noise, the estimated transformation may become less accurate as the noise increases.
+
+- **Degenerate Point Configurations:** Certain geometric arrangements of corresponding points do not provide enough information to uniquely determine the rigid transformation. For example, when all corresponding points lie on a straight line, rotation around that line cannot be uniquely determined.
+
+- **Partial Overlap:** Point clouds captured from different viewpoints may only partially overlap. Points in non-overlapping regions do not have valid correspondences, which can lead to incorrect matches if they are included in the registration process.
+
+These limitations highlight that estimating a rigid transformation from known correspondences is only one part of the point cloud registration problem.
+
+In the next chapter, we will introduce **Iterative Closest Point (ICP)**, which combines correspondence search and transformation estimation in an iterative process to align two point clouds without requiring known correspondences in advance.
