@@ -87,6 +87,17 @@ $$
 
 This operation is called **centering**. It moves the centroids of both sets of corresponding points to the origin while preserving their relative geometry.
 
+Figure 1 illustrates the corresponding point sets before and after centering.
+
+<p align="center">
+  <img src="figures/before_centering.png" width="350">
+  <img src="figures/after_centering.png" width="350">
+</p>
+
+<p align="center">
+  <em>Figure 1: Centroid alignment of two corresponding point sets. Left: Before centering, the target (blue) and source (red) point sets have different centroid positions and orientations. Right: After centering, both centroids coincide at the origin, while the relative rotation between the point sets remains unchanged.</em>
+</p>
+
 By centering the points, we can separate rotation estimation from translation estimation. Therefore, the original optimization problem can be reduced to finding the optimal rotation between the centered points:
 
 $$
