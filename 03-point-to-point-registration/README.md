@@ -196,3 +196,66 @@ R^{\ast} & \mathbf{t}^{\ast} \\
 where $T^{\ast} \in SE(3)$ represents the estimated rigid transformation that best aligns the source point cloud with the target point cloud under the point-to-point least-squares objective.
 
 In the next section, we will summarize the complete point-to-point registration procedure.
+
+
+# Complete Registration Algorithm
+
+In the previous sections, we discussed how to estimate the optimal rigid transformation between two point clouds using Singular Value Decomposition (SVD), assuming that the point correspondences are known and fixed.
+
+The complete point-to-point registration procedure can be summarized as follows:
+
+1. **Compute the centroids** of the corresponding source and target points.
+2. **Center the points** by subtracting their respective centroids.
+3. **Construct the cross-covariance matrix** using the centered corresponding points.
+4. **Apply SVD** to decompose the cross-covariance matrix.
+5. **Estimate the optimal rotation**, ensuring that the resulting rotation matrix has a determinant of $+1$.
+6. **Estimate the optimal translation** using the centroids and the estimated rotation.
+7. **Construct the rigid transformation matrix** from the estimated rotation and translation.
+
+The algorithm can be expressed in pseudocode:
+
+```text
+Algorithm: Point-to-Point Registration using SVD
+
+Input:
+    Target points: {p_i^k}, k = 1, ..., N
+    Source points: {p_j^k}, k = 1, ..., N
+    Known correspondences between the points
+
+Output:
+    Optimal rigid transformation T*
+
+1. Compute centroids:
+       mean_i = mean(p_i)
+       mean_j = mean(p_j)
+
+2. Center corresponding points:
+       q_i = p_i - mean_i
+       q_j = p_j - mean_j
+
+3. Compute cross-covariance:
+       H = sum(q_j * q_i^T)
+
+4. Apply SVD:
+       U, S, V^T = SVD(H)
+
+5. Compute rotation:
+       D = diag(1, 1, det(V * U^T))
+       R* = V * D * U^T
+
+6. Compute translation:
+       t* = mean_i - R* * mean_j
+
+7. Construct transformation:
+       T* = [ R*  t* ]
+            [  0   1 ]
+
+8. Return T*
+```
+
+This algorithm provides a closed-form solution to the point-to-point least-squares registration problem without requiring iterative nonlinear optimization.
+
+However, its accuracy depends on the quality of the known correspondences. Incorrect correspondences, measurement noise, and degenerate point configurations can affect the estimated transformation.
+
+In the next section, we will discuss these limitations and challenges.
+
